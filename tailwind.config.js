@@ -1,0 +1,46 @@
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        navy: '#1E2B4D',
+        'navy-dark': '#151F3A',
+        panel: '#F4F6F9',
+        edge: '#E5E7EB',
+        primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#DBEAFE' },
+        success: { DEFAULT: '#10B981', light: '#D1FAE5' },
+        warning: { DEFAULT: '#F59E0B', light: '#FEF3C7' },
+        danger: { DEFAULT: '#EF4444', light: '#FEE2E2' },
+        ink: '#111827',
+        body: '#374151',
+        muted: '#6B7280',
+        soft: '#9CA3AF',
+        mist: '#F4F6F9',
+        ai: '#2563EB',
+        brand: { DEFAULT: '#2563EB', dark: '#1D4ED8' },
+      },
+      fontFamily: {
+        sans: ['Inter', '"Segoe UI"', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      keyframes: {
+        rise: { from: { opacity: 0, transform: 'translateY(24px)' }, to: { opacity: 1, transform: 'none' } },
+        fade: { from: { opacity: 0 }, to: { opacity: 1 } },
+        bar: { from: { transform: 'scaleY(.4)' }, to: { transform: 'scaleY(1)' } },
+        eq: { from: { transform: 'scaleY(.25)' }, to: { transform: 'scaleY(1)' } },
+        floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        'pulse-dot': { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.4 } },
+        'slide-up': { from: { opacity: 0, transform: 'translateY(16px)' }, to: { opacity: 1, transform: 'none' } },
+      },
+      animation: {
+        rise: 'rise .8s cubic-bezier(.2,.7,.2,1) both',
+        fade: 'fade .5s ease both',
+        bar: 'bar 1.1s ease-in-out infinite alternate',
+        eq: 'eq .8s ease-in-out infinite alternate',
+        floaty: 'floaty 6s ease-in-out infinite',
+        'pulse-dot': 'pulse-dot 1.5s ease-in-out infinite',
+        'slide-up': 'slide-up .5s ease both',
+      },
+    },
+  },
+  plugins: [],
+}
