@@ -1,15 +1,6 @@
 import { useState } from "react";
 import AuthLayout, { Card, Field } from "./AuthLayout";
 
-const ROLES = [
-  "Finance Manager",
-  "Sales Manager",
-  "Marketing Manager",
-  "Operations Manager",
-  "CEO / Executive",
-  "Other",
-];
-
 /* ---- Terms & Conditions Modal ---- */
 function TermsModal({ type, onAccept, onClose }) {
   const isTerms = type === "terms";
@@ -46,9 +37,9 @@ function TermsModal({ type, onAccept, onClose }) {
             <>
               <p><strong>Last Updated:</strong> November 2026</p>
               <h3 style={{ fontSize: 15, fontWeight: 600, margin: "16px 0 8px", color: "#0a2540" }}>1. Acceptance of Terms</h3>
-              <p>By accessing or using Audio Intelligence ("Service"), you agree to be bound by these Terms & Conditions. If you do not agree, do not use the Service.</p>
+              <p>By accessing or using InsightCast-AI ("Service"), you agree to be bound by these Terms & Conditions. If you do not agree, do not use the Service.</p>
               <h3 style={{ fontSize: 15, fontWeight: 600, margin: "16px 0 8px", color: "#0a2540" }}>2. Description of Service</h3>
-              <p>Audio Intelligence is an AI-powered business report analysis platform that generates KPIs, insights, audio summaries, and provides a RAG-powered chatbot for report interaction. The Service is provided by CloudThat Technologies Private Limited.</p>
+              <p>InsightCast-AI is an AI-powered business report analysis platform that generates KPIs, insights, audio summaries, and provides a RAG-powered chatbot for report interaction. The Service is provided by CloudThat Technologies Private Limited.</p>
               <h3 style={{ fontSize: 15, fontWeight: 600, margin: "16px 0 8px", color: "#0a2540" }}>3. User Accounts</h3>
               <p>You must provide accurate and complete information when creating an account. You are responsible for maintaining the confidentiality of your credentials. Each account is for a single user and may not be shared.</p>
               <h3 style={{ fontSize: 15, fontWeight: 600, margin: "16px 0 8px", color: "#0a2540" }}>4. Data Usage & Processing</h3>
@@ -94,7 +85,7 @@ function TermsModal({ type, onAccept, onClose }) {
           }}>Cancel</button>
           <button onClick={onAccept} style={{
             padding: "10px 24px", borderRadius: 10, border: "none",
-            background: "linear-gradient(90deg, #f97316, #f59e0b)", color: "#fff",
+            background: "linear-gradient(90deg, #23649C, #0EA5E9)", color: "#fff",
             fontSize: 13, fontWeight: 700, cursor: "pointer",
           }}>I Agree</button>
         </div>
@@ -109,7 +100,6 @@ export default function SignupPage() {
     email: "",
     pw: "",
     pw2: "",
-    role: ROLES[0],
     agreeTerms: false,
     agreePrivacy: false,
   });
@@ -134,16 +124,17 @@ export default function SignupPage() {
     e.preventDefault();
     const x = {};
     if (!f.name.trim()) x.name = "Enter your full name.";
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) x.email = "Enter a valid work email.";
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) x.email = "Enter a valid email address.";
     if (f.pw.length < 8) x.pw = "Use at least 8 characters.";
+    if (!f.pw2) x.pw2 = "Confirm your password.";
+    else if (f.pw2 !== f.pw) x.pw2 = "Passwords do not match.";
+    setErr(x);
+    if (Object.keys(x).length) return;
     if (!bothAgreed) {
       showToast("Please read and accept the Terms & Conditions and Privacy Policy to continue.");
       return;
     }
-    setErr(x);
-    if (!Object.keys(x).length) {
-      window.__navigate("/dashboard");
-    }
+    window.__navigate("/dashboard");
   };
 
   return (
@@ -154,9 +145,9 @@ export default function SignupPage() {
           sub="Start analyzing your business reports with AI."
         >
           <Field id="name" label="Full Name" icon="user" placeholder="Jane Doe" value={f.name} onChange={on("name")} error={err.name} />
-          <Field id="email" label="Work Email" icon="mail" type="email" placeholder="you@company.com" value={f.email} onChange={on("email")} error={err.email} />
+          <Field id="email" label="Email" icon="mail" type="email" placeholder="you@company.com" value={f.email} onChange={on("email")} error={err.email} />
           <Field id="pw" label="Password" icon="lock" toggle placeholder="Min. 8 characters" value={f.pw} onChange={on("pw")} error={err.pw} autoComplete="new-password" />
-          <Field id="role" label="Role" icon="brief" select={ROLES} value={f.role} onChange={on("role")} />
+          <Field id="pw2" label="Confirm Password" icon="lock" toggle placeholder="Re-enter your password" value={f.pw2} onChange={on("pw2")} error={err.pw2} autoComplete="new-password" />
 
           <div style={{ margin: "1.4em 0 0.6em", display: "flex", flexDirection: "column", gap: "1em", fontSize: "1.55em" }}>
             <div className="ic-check" style={{ opacity: f.agreeTerms ? 1 : 0.85, cursor: "pointer" }}
@@ -164,7 +155,7 @@ export default function SignupPage() {
               <input type="checkbox" checked={f.agreeTerms} readOnly style={{ width: "1.3em", height: "1.3em", pointerEvents: "none" }} />
               <span>
                 I agree to the{" "}
-                <span style={{ fontWeight: 700, color: "#ea580c", textDecoration: "underline", textUnderlineOffset: 2 }}>
+                <span style={{ fontWeight: 700, color: "#23649C", textDecoration: "underline", textUnderlineOffset: 2 }}>
                   Terms &amp; Conditions
                 </span>
               </span>
@@ -174,7 +165,7 @@ export default function SignupPage() {
               <input type="checkbox" checked={f.agreePrivacy} readOnly style={{ width: "1.3em", height: "1.3em", pointerEvents: "none" }} />
               <span>
                 I agree to the{" "}
-                <span style={{ fontWeight: 700, color: "#ea580c", textDecoration: "underline", textUnderlineOffset: 2 }}>
+                <span style={{ fontWeight: 700, color: "#23649C", textDecoration: "underline", textUnderlineOffset: 2 }}>
                   Privacy Policy
                 </span>
               </span>
@@ -214,7 +205,7 @@ export default function SignupPage() {
         <div style={{
           position: "fixed", bottom: 28, left: "50%", transform: "translateX(-50%)",
           padding: "12px 24px", borderRadius: 12, fontSize: 14, fontWeight: 500,
-          background: "#1c1917", color: "#fff", zIndex: 10000,
+          background: "#0a2540", color: "#fff", zIndex: 10000,
           boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
           animation: "icm-up 0.25s ease-out",
         }}>
