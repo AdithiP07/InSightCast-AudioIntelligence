@@ -34,14 +34,14 @@ export default function ForgotPasswordPage() {
           <div style={{ textAlign: "center", padding: "20px 0" }}>
             <div style={{
               width: 64, height: 64, borderRadius: "50%", margin: "0 auto 16px",
-              background: "linear-gradient(135deg, #10b981, #059669)",
+              background: "linear-gradient(135deg, #1F5F97, #0F87D7)",
               display: "grid", placeItems: "center"
             }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12l5 5L20 7" />
               </svg>
             </div>
-            <p style={{ fontSize: "1.6em", color: "#0a2540", fontWeight: 500, margin: "0 0 1.2em" }}>
+            <p style={{ fontSize: "1.6em", color: "#404A57", fontWeight: 500, margin: "0 0 1.2em" }}>
               You can now log in with your new password.
             </p>
           </div>

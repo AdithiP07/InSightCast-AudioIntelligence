@@ -25,12 +25,11 @@ export default function LoginPage() {
     <AuthLayout>
       <form onSubmit={submit} noValidate>
         <Card
-          title="Welcome back"
-          sub="Log in to access your business insights."
+          title="Log in"
         >
           <Field
             id="email"
-            label="Work Email"
+            label="Email"
             icon="mail"
             type="email"
             placeholder="you@company.com"

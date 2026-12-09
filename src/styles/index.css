@@ -5,6 +5,13 @@
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; }
 
+.landing-brand {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
+}
+
+.landing-brand b { font-weight: 400; }
+
 /* scroll fade-in */
 .reveal {
   opacity: 0; translate: 0 24px;
@@ -34,7 +41,7 @@ body { margin: 0; }
 
 .a-up, .a-scan, .a-bar, .a-spark, .a-w, .a-coin, .a-gear { transform-box: fill-box; transform-origin: center; }
 .a-bar { transform-origin: 50% 100%; }
-.a-scan { stroke: #2563EB; }
+.a-scan { stroke: #1F5F97; }
 
 /* icon pop when a card scrolls in */
 .reveal.in .ico-pop { animation: pop .6s cubic-bezier(.2,.7,.2,1) .25s backwards; }
@@ -52,7 +59,7 @@ body { margin: 0; }
 /* traveling dot between steps */
 .dot-travel {
   position: absolute; top: 33px; left: 72px; width: 8px; height: 8px; border-radius: 50%;
-  background: #14b8a6; box-shadow: 0 0 10px 3px rgba(20,184,166,.6); opacity: 0;
+  background: #00A7A0; box-shadow: 0 0 10px 3px rgba(0,167,160,.6); opacity: 0;
 }
 .reveal.in .dot-travel { animation: travel 2.6s ease-in-out var(--td, 0s) infinite; }
 

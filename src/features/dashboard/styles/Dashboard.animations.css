@@ -154,10 +154,6 @@
 }
 
 /* Copilot */
-.copilot {
-  animation: card-in 0.5s ease-out both;
-  animation-delay: 0.35s;
-}
 
 /* Table rows */
 .table tbody tr {
@@ -174,15 +170,6 @@
 .table tbody tr:nth-child(8) { animation-delay: 0.43s; }
 
 /* Timeline items */
-.timeline li {
-  animation: row-in 0.35s ease-out both;
-}
-
-.timeline li:nth-child(1) { animation-delay: 0.06s; }
-.timeline li:nth-child(2) { animation-delay: 0.12s; }
-.timeline li:nth-child(3) { animation-delay: 0.18s; }
-.timeline li:nth-child(4) { animation-delay: 0.24s; }
-.timeline li:nth-child(5) { animation-delay: 0.30s; }
 
 /* Insight cards */
 .insight {
@@ -206,9 +193,6 @@
 }
 
 /* Popover */
-.pop {
-  animation: dd-in 0.2s ease-out;
-}
 
 /* Messages */
 .msg {
@@ -315,23 +299,12 @@
 .eq-on rect[style*="--i: 16"] { animation-delay: 0.06s; }
 
 /* Hero audio bars */
-.hero-bar {
-  transform-origin: center center;
-  animation: hero-bar 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.025s);
-}
 
 /* ---------- Process tracker animations ---------- */
 
 /* Completed step: check draw + tick pop */
-.process-step.completed .step-dot svg {
-  animation: tick-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
 
 /* Active step: pulsing ring */
-.process-step.active .step-dot {
-  animation: process-pulse 2s ease-out infinite;
-}
 
 /* Progress bar fill */
 .np-prog span {
@@ -339,9 +312,6 @@
 }
 
 /* ---------- Robot / chat avatar animation ---------- */
-.robot-img {
-  animation: robot-float 3s ease-in-out infinite;
-}
 
 /* ---------- Typing dots animation ---------- */
 .typing i:nth-child(1) { animation: pulse 1.2s ease-in-out 0.0s infinite; }
@@ -378,10 +348,6 @@
 }
 
 /* Dot timeline hover */
-.timeline li:hover .dot {
-  transform: scale(1.1);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 /* Insight card hover border glow */
 .insight:hover {
@@ -416,15 +382,12 @@
 
 /* ---------- Smooth color transitions ---------- */
 
-.card,
-.stat,
-.panel,
-.copilot,
-.msg.a,
-.insight,
-.composer,
-.modal,
-.pop {
+.card, 
+.stat, 
+.panel, 
+.msg.a, 
+.insight, 
+.modal {
   transition: background 0.22s, box-shadow 0.22s, border-color 0.22s, transform 0.28s;
 }
 
@@ -453,20 +416,7 @@ html { scroll-behavior: smooth; }
     opacity: 0;
   }
 
-  .robot-img {
-    animation: none !important;
-  }
-
-  .hero-bar {
-    animation: none !important;
-  }
-
   .np-card.playing .eq-on rect {
     animation: none !important;
-  }
-
-  .process-step.active .step-dot {
-    animation: none !important;
-    box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
   }
 }

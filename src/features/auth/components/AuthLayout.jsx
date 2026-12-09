@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import bg from "./lobby-bg.png";
-import cloudthatLogo from "./cloudthat-logo.png";
-import "./auth.css";
+import bg from "../assets/lobby-bg.png";
+import cloudthatLogo from "../../../shared/assets/cloudthat-logo.png";
+import "../styles/auth.css";
 
 /* ── SVG icon paths ── */
 const PATHS = {
@@ -199,14 +199,11 @@ export function Field({ id, label, icon, toggle, error, select, ...rest }) {
 }
 
 /* ── Card wrapper ── */
-export function Card({ title, sub, children }) {
+export function Card({ title, sub, children, className = "" }) {
   return (
-    <div className="ic-card">
-      <div className="ic-badge">
-        <Icon name="chart" />
-      </div>
+    <div className={`ic-card ${className}`}>
       <h2>{title}</h2>
-      <p className="ic-sub">{sub}</p>
+      {sub && <p className="ic-sub">{sub}</p>}
       {children}
     </div>
   );
@@ -304,13 +301,13 @@ export default function AuthLayout({ children }) {
       >
         <defs>
           <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#fffbf5" />
-            <stop offset=".55" stopColor="#fff1e0" />
-            <stop offset="1" stopColor="#fed7aa" />
+            <stop offset="0" stopColor="#DCE8F1" />
+            <stop offset=".55" stopColor="#EAF3FA" />
+            <stop offset="1" stopColor="#F5F7FA" />
           </linearGradient>
           <linearGradient id="sw" x1="0" x2="1">
-            <stop offset="0" stopColor="#fdba74" stopOpacity="0" />
-            <stop offset="1" stopColor="#f97316" stopOpacity=".5" />
+            <stop offset="0" stopColor="#2B78C2" stopOpacity="0" />
+            <stop offset="1" stopColor="#0F87D7" stopOpacity=".5" />
           </linearGradient>
         </defs>
         <path
@@ -327,7 +324,7 @@ export default function AuthLayout({ children }) {
         <path
           d="M1000 0C930 100 900 240 910 340 925 470 870 580 835 680"
           fill="none"
-          stroke="#fdba74"
+          stroke="#2B78C2"
           strokeWidth="2"
           strokeOpacity=".5"
         />
@@ -345,12 +342,12 @@ export default function AuthLayout({ children }) {
         />
         <path
           d="M1678 380C1590 450 1560 640 1678 730V380Z"
-          fill="#fdba74"
+          fill="#2B78C2"
           fillOpacity=".3"
         />
         <path
           d="M780 937C920 850 1100 880 1260 937Z"
-          fill="#fed7aa"
+          fill="#DCE8F1"
           fillOpacity=".35"
         />
       </svg>
@@ -362,9 +359,9 @@ export default function AuthLayout({ children }) {
       {/* Left branding panel */}
       <section className="ic-left">
         <div className="ic-brand">
-          <img src={cloudthatLogo} alt="CloudThat" style={{ height: "1.1em" }} />
+          <img src={cloudthatLogo} alt="CloudThat" style={{ height: "1.35em" }} />
           <span>
-            Audio <b>Intelligence</b>
+            <span style={{ color: "#FFFFFF" }}>InsightCast</span> <b>AI</b>
           </span>
         </div>
 

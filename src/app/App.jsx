@@ -4,13 +4,13 @@ import {
   CloudUpload, BarChart3, TrendingUp, AlertTriangle, Globe, GitCompare,
   Volume2, ChevronRight, ArrowRight,
 } from 'lucide-react'
-import Navbar from './components/Navbar'
-import CtaFooter from './components/Footer'
-import LoginPage from './components/LoginPage'
-import SignupPage from './components/SignupPage'
-import Dashboard from './components/Dashboard'
-import ForgotPasswordPage from './components/ForgotPasswordPage'
-import cloudthatLogo from './components/cloudthat-logo.png'
+import Navbar from '../features/marketing/components/Navbar'
+import CtaFooter from '../features/marketing/components/Footer'
+import LoginPage from '../features/auth/components/LoginPage'
+import SignupPage from '../features/auth/components/SignupPage'
+import Dashboard from '../features/dashboard/components/Dashboard'
+import ForgotPasswordPage from '../features/auth/components/ForgotPasswordPage'
+import cloudthatLogo from '../shared/assets/cloudthat-logo.png'
 
 /* ---------- shared helpers ---------- */
 
@@ -116,35 +116,35 @@ const ShieldDocIcon = (p) => (
 
 const DEPT_SLIDES = [
   {
-    dept: 'Finance', icon: BarChart3, color: '#f97316',
+    dept: 'Finance', icon: BarChart3, color: '#1F5F97',
     kpis: [{ l: 'Revenue', v: '₹24.8 Cr', d: '+8.2%' }, { l: 'Profit Margin', v: '18.4%', d: '-1.2%' }, { l: 'Budget Var.', v: '3.2%', d: '-0.8%' }],
     chart: [14,16,17,18,19,20,21,22,23,24,25],
     audio: 'Q4 Financial Brief',
     insight: { n: '24 Insights', s: 'Revenue up 12%' },
   },
   {
-    dept: 'Sales', icon: TrendingUp, color: '#3b82f6',
+    dept: 'Sales', icon: TrendingUp, color: '#2B78C2',
     kpis: [{ l: 'Sales Revenue', v: '₹18.2 Cr', d: '+12.6%' }, { l: 'Growth', v: '14.2%', d: '+3.4%' }, { l: 'Win Rate', v: '68%', d: '+5.1%' }],
     chart: [9,10,12,13,14,14,15,16,17,17,18],
     audio: 'Sales Pipeline Brief',
     insight: { n: '18 Insights', s: 'South leads growth' },
   },
   {
-    dept: 'Marketing', icon: Globe, color: '#8b5cf6',
+    dept: 'Marketing', icon: Globe, color: '#4457C8',
     kpis: [{ l: 'Campaign ROI', v: '340%', d: '+28.5%' }, { l: 'CAC', v: '₹1,240', d: '-12.3%' }, { l: 'Leads', v: '1,842', d: '+18.6%' }],
     chart: [180,210,240,260,280,290,310,320,330,335,340],
     audio: 'Marketing Digest',
     insight: { n: '20 Insights', s: 'Digital up 45%' },
   },
   {
-    dept: 'Operations', icon: AlertTriangle, color: '#10b981',
+    dept: 'Operations', icon: AlertTriangle, color: '#00A7A0',
     kpis: [{ l: 'Efficiency', v: '91.3%', d: '+2.7%' }, { l: 'On-Time', v: '94%', d: '+3 pts' }, { l: 'Quality', v: '99.2%', d: '+0.4%' }],
     chart: [78,80,82,84,86,87,88,89,90,91,91],
     audio: 'Ops Review Brief',
     insight: { n: '15 Insights', s: 'Defect rate 0.8%' },
   },
   {
-    dept: 'CEO Overview', icon: Sparkles, color: '#ea580c',
+    dept: 'CEO Overview', icon: Sparkles, color: '#0F87D7',
     kpis: [{ l: 'Total Revenue', v: '₹52.4 Cr', d: '+10.8%' }, { l: 'Profit', v: '₹9.6 Cr', d: '+6.4%' }, { l: 'Risk', v: 'Low', d: '2.4/10' }],
     chart: [32,36,38,40,42,44,46,48,50,51,52],
     audio: 'Executive Summary',
@@ -213,7 +213,7 @@ function HeroVisual() {
             <div key={k.l} className="rounded-xl bg-slate-50 p-4">
               <p className="text-[11px] font-medium text-slate-400">{k.l}</p>
               <p className="mt-1 text-[18px] font-bold text-slate-800">{k.v}</p>
-              <p className="mt-1 text-[11px] font-semibold" style={{ color: k.d.startsWith('-') ? '#ea580c' : '#059669' }}>{k.d}</p>
+              <p className="mt-1 text-[11px] font-semibold" style={{ color: k.d.startsWith('-') ? '#F28C4A' : '#00A7A0' }}>{k.d}</p>
             </div>
           ))}
         </div>
@@ -246,7 +246,7 @@ function HeroVisual() {
       </div>
 
       {/* Floating insight badge */}
-      <div className="absolute -right-3 top-28 z-30 rounded-xl border border-orange-200/40 bg-white px-3 py-2 shadow-lg"
+      <div className="absolute -right-3 top-28 z-30 rounded-xl border border-blue-200/40 bg-white px-3 py-2 shadow-lg"
         style={{ animation: 'floaty 5s ease-in-out 0.5s infinite' }}>
         <div className="flex items-center gap-2">
           <div className="grid h-7 w-7 place-items-center rounded-lg" style={{ background: `${s.color}12`, color: s.color }}>
@@ -260,10 +260,10 @@ function HeroVisual() {
       </div>
 
       {/* Floating audio badge */}
-      <div className="absolute -left-2 bottom-16 z-30 rounded-xl border border-orange-200/40 bg-white px-3 py-2 shadow-lg"
+      <div className="absolute -left-2 bottom-16 z-30 rounded-xl border border-blue-200/40 bg-white px-3 py-2 shadow-lg"
         style={{ animation: 'floaty 5s ease-in-out 1.5s infinite' }}>
         <div className="flex items-center gap-2">
-          <div className="grid h-7 w-7 place-items-center rounded-lg bg-orange-50 text-orange-600">
+          <div className="grid h-7 w-7 place-items-center rounded-lg bg-blue-50 text-[#1F5F97]">
             <Headphones size={14} />
           </div>
           <div>
@@ -281,14 +281,14 @@ function HeroVisual() {
 function Hero() {
   return (
     <section id="top" className="relative min-h-screen overflow-hidden flex items-center"
-      style={{ background: 'linear-gradient(160deg, #fffbf5 0%, #fff7ed 30%, #fff1e0 55%, #fef3e2 80%, #fffbf5 100%)' }}>
-      {/* Warm orange/amber glow accents */}
+      style={{ background: 'linear-gradient(135deg, #DCE8F1, #F0F6FA)' }}>
+      {/* Blue glow accents */}
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-[65vh] w-[65vh] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(251,146,60,0.12), transparent 55%)' }} />
+        style={{ background: 'radial-gradient(circle, rgba(15,135,215,0.12), transparent 55%)' }} />
       <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 h-[55vh] w-[55vh] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.08), transparent 50%)' }} />
+        style={{ background: 'radial-gradient(circle, rgba(31,95,151,0.08), transparent 50%)' }} />
       <div aria-hidden className="pointer-events-none absolute right-1/4 top-1/3 h-[40vh] w-[40vh] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(234,88,12,0.06), transparent 45%)' }} />
+        style={{ background: 'radial-gradient(circle, rgba(43,120,194,0.06), transparent 45%)' }} />
 
       {/* Fine dot grid */}
       <div aria-hidden className="absolute inset-0 opacity-[0.04]"
@@ -296,14 +296,14 @@ function Hero() {
 
       <div className="relative z-10 grid w-full items-center gap-12 px-6 py-24 lg:py-20 lg:px-16 xl:px-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-orange-300/50 bg-orange-50 px-4 py-1.5 text-sm font-medium text-orange-600">
+          <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/50 bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#1F5F97]">
             <Sparkles size={14} /> AI-Powered Business Intelligence
           </div>
           <h1 className="animate-rise text-4xl font-extrabold leading-[1.06] tracking-tight text-slate-900 md:text-5xl lg:text-[3.6rem]">
             Transform Business{' '}
             <br className="hidden md:block" />
             Reports into{' '}
-            <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1F5F97] to-[#0F87D7] bg-clip-text text-transparent">
               Actionable Insights
             </span>
           </h1>
@@ -312,11 +312,11 @@ function Hero() {
           </p>
           <div className="mt-12 flex animate-rise flex-wrap gap-4 [animation-delay:.3s]">
             <a href="/signup"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-3 font-bold text-white shadow-lg shadow-orange-500/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-orange-500/35">
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1F5F97] to-[#0F87D7] px-8 py-3 font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-900/30">
               Get Started <ArrowRight size={18} />
             </a>
             <a href="/login"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-3 font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-orange-200">
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-3 font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300">
               Sign In
             </a>
           </div>
@@ -369,7 +369,7 @@ function HowItWorks() {
             Step {a + 1}: {steps[a][1]}
           </span>
           <div className="h-1.5 w-36 overflow-hidden rounded bg-slate-200">
-            <i className="block h-full rounded bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-700"
+            <i className="block h-full rounded bg-gradient-to-r from-[#00A7A0] to-[#0F87D7] transition-all duration-700"
               style={{ width: `${((a + 1) / steps.length) * 100}%` }} />
           </div>
         </div>
@@ -381,8 +381,8 @@ function HowItWorks() {
               onMouseLeave={() => setHold(false)}>
               <div className={`relative z-10 grid h-[72px] w-[72px] place-items-center rounded-full border-4 border-white transition duration-300 ${
                 i === a
-                  ? 'scale-110 bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-lg shadow-teal-500/30'
-                  : 'bg-gradient-to-br from-teal-50 to-emerald-50 text-teal-600'
+                  ? 'scale-110 bg-gradient-to-br from-[#00A7A0] to-[#0F87D7] text-white shadow-lg shadow-teal-500/30'
+                  : 'bg-gradient-to-br from-[#E5F5F4] to-[#EAF3FA] text-[#00A7A0]'
               }`}>
                 <span aria-hidden className="pointer-events-none absolute -inset-[9px] animate-spin rounded-full border-2 border-dashed border-teal-400/30 [animation-duration:14s]" />
                 <Icon size={34} />
@@ -396,7 +396,7 @@ function HowItWorks() {
                 </>
               )}
 
-              <span className="mb-2 mt-5 inline-block rounded-full bg-gradient-to-r from-teal-500 to-emerald-600 px-3 py-0.5 text-sm font-bold text-white">
+              <span className="mb-2 mt-5 inline-block rounded-full bg-gradient-to-r from-[#00A7A0] to-[#0F87D7] px-3 py-0.5 text-sm font-bold text-white">
                 Step {i + 1}
               </span>
               <h3 className={`text-lg font-semibold transition-colors ${
@@ -414,39 +414,39 @@ function HowItWorks() {
 /* ---------- Features (8 cards) ---------- */
 
 const featureItems = [
-  [BarChart3, 'KPI Extraction', 'Automatically extract key performance indicators from financial, sales, and operational reports.', 'bg-indigo-50 text-indigo-600'],
-  [Sparkles, 'Business Insights', 'Get actionable recommendations powered by advanced AI analysis of your business data.', 'bg-amber-50 text-amber-600'],
-  [TrendingUp, 'Trend Analysis', 'Identify patterns, seasonal trends, and growth trajectories across reporting periods.', 'bg-emerald-50 text-emerald-600'],
-  [AlertTriangle, 'Risk Detection', 'Surface anomalies, budget overruns, and compliance risks before they become problems.', 'bg-rose-50 text-rose-500'],
-  [Headphones, 'Audio Summaries', 'Listen to 2-3 minute role-specific audio briefs in multiple languages.', 'bg-violet-50 text-violet-600'],
-  [MessageSquare, 'AI Chatbot', 'Ask follow-up questions and get instant answers from your reports with RAG-powered AI.', 'bg-sky-50 text-sky-600'],
-  [GitCompare, 'Report Comparison', 'Compare metrics across periods, departments, or business units to identify gaps.', 'bg-orange-50 text-orange-500'],
-  [Globe, 'Multilingual Support', 'Generate summaries and audio in multiple languages for global teams.', 'bg-teal-50 text-teal-600'],
+  [BarChart3, 'KPI Extraction', 'Automatically extract key performance indicators from financial, sales, and operational reports.', 'bg-[#EAF3FA] text-[#1F5F97]'],
+  [Sparkles, 'Business Insights', 'Get actionable recommendations powered by advanced AI analysis of your business data.', 'bg-[#FBF7E5] text-[#B08B0A]'],
+  [TrendingUp, 'Trend Analysis', 'Identify patterns, seasonal trends, and growth trajectories across reporting periods.', 'bg-[#E5F5F4] text-[#00A7A0]'],
+  [AlertTriangle, 'Risk Detection', 'Surface anomalies, budget overruns, and compliance risks before they become problems.', 'bg-[#FDF0E7] text-[#D97735]'],
+  [Headphones, 'Audio Summaries', 'Listen to 2-3 minute role-specific audio briefs in multiple languages.', 'bg-[#ECEEFA] text-[#4457C8]'],
+  [MessageSquare, 'AI Chatbot', 'Ask follow-up questions and get instant answers from your reports with RAG-powered AI.', 'bg-[#E4F3FC] text-[#0B97E3]'],
+  [GitCompare, 'Report Comparison', 'Compare metrics across periods, departments, or business units to identify gaps.', 'bg-[#EAF3FA] text-[#1F5F97]'],
+  [Globe, 'Multilingual Support', 'Generate summaries and audio in multiple languages for global teams.', 'bg-[#E5F5F4] text-[#00A7A0]'],
 ]
 
 function Features() {
   const ref = useReveal()
   return (
-    <section id="features" ref={ref} className="py-24" style={{ background: '#F8F9FB' }}>
+    <section id="features" ref={ref} className="py-24" style={{ background: '#F5F7FA' }}>
       <div className="mx-auto max-w-6xl px-6">
         <Head title="Everything you need to hear what matters"
           sub="From raw spreadsheets to AI-powered insights, audio summaries, and interactive conversations with your data." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featureItems.map(([Icon, title, desc, colorClasses], idx) => (
             <article key={title}
-              className="feat-card reveal group relative rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(249,115,22,0.1)]"
+              className="feat-card reveal group relative rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(31,95,151,0.1)]"
               style={{ transitionDelay: `${idx * 60}ms` }}>
               {/* Gradient border glow on hover */}
               <div className="feat-glow pointer-events-none absolute -inset-[1px] rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{ background: 'linear-gradient(135deg, #f97316, #fbbf24, #f97316)', padding: 1 }}>
+                style={{ background: 'linear-gradient(135deg, #1F5F97, #0F87D7, #1F5F97)', padding: 1 }}>
                 <div className="h-full w-full rounded-2xl bg-white" />
               </div>
               <div className="relative">
                 <IconTile color={colorClasses}><Icon size={24} /></IconTile>
-                <h3 className="mb-2 mt-4 text-[17px] font-semibold text-slate-900 transition-colors duration-300 group-hover:text-orange-700">{title}</h3>
+                <h3 className="mb-2 mt-4 text-[17px] font-semibold text-slate-900 transition-colors duration-300 group-hover:text-[#1F5F97]">{title}</h3>
                 <p className="text-[14px] leading-relaxed text-slate-500">{desc}</p>
                 {/* Animated arrow that appears on hover */}
-                <div className="mt-4 flex items-center gap-1 text-[13px] font-semibold text-orange-600 opacity-0 translate-x-[-8px] transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                <div className="mt-4 flex items-center gap-1 text-[13px] font-semibold text-[#1F5F97] opacity-0 translate-x-[-8px] transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
                   Learn more <ArrowRight size={14} />
                 </div>
               </div>
@@ -469,7 +469,7 @@ const securityItems = [
 function Security() {
   const ref = useReveal()
   return (
-    <section id="about" ref={ref} className="py-24" style={{ background: '#fffbf5' }}>
+    <section id="about" ref={ref} className="py-24" style={{ background: '#F5F7FA' }}>
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <Head title="Security and trust, by design"
@@ -477,19 +477,19 @@ function Security() {
 
           <div className="relative mx-auto grid h-72 w-72 place-items-center" aria-hidden>
             {[0, 1.33, 2.66].map((d) => (
-              <span key={d} className="ring-ripple absolute inset-0 rounded-full border border-orange-300/25"
+              <span key={d} className="ring-ripple absolute inset-0 rounded-full border border-blue-300/25"
                 style={{ animationDelay: `${d}s` }} />
             ))}
-            <svg viewBox="0 0 120 140" className="w-[170px] animate-floaty drop-shadow-[0_0_28px_rgba(249,115,22,.2)]">
+            <svg viewBox="0 0 120 140" className="w-[170px] animate-floaty drop-shadow-[0_0_28px_rgba(31,95,151,.2)]">
               <defs>
                 <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#fb923c" /><stop offset="1" stopColor="#f97316" />
+                  <stop offset="0" stopColor="#0F87D7" /><stop offset="1" stopColor="#1F5F97" />
                 </linearGradient>
               </defs>
               <path d="M60 8l46 16v38c0 34-20 56-46 70C34 118 14 96 14 62V24z"
                 fill="url(#sg)" fillOpacity=".1" stroke="url(#sg)" strokeWidth="3" />
               <path className="sh-check" pathLength="100" d="M40 70l14 14 28-30"
-                fill="none" stroke="#f97316" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+                fill="none" stroke="#1F5F97" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -497,8 +497,8 @@ function Security() {
         <div className="grid gap-5">
           {securityItems.map(([Icon, title, desc]) => (
             <article key={title}
-              className="reveal group flex gap-5 rounded-2xl border border-orange-200/50 border-l-[3px] border-l-orange-500 bg-white p-6 shadow-sm transition duration-300 hover:border-orange-300 hover:shadow-md">
-              <IconTile color="bg-orange-50 text-orange-600"><Icon size={24} /></IconTile>
+              className="reveal group flex gap-5 rounded-2xl border border-blue-200/50 border-l-[3px] border-l-[#1F5F97] bg-white p-6 shadow-sm transition duration-300 hover:border-blue-300 hover:shadow-md">
+              <IconTile color="bg-[#EAF3FA] text-[#1F5F97]"><Icon size={24} /></IconTile>
               <div>
                 <h3 className="mb-1.5 text-lg font-semibold text-slate-800">{title}</h3>
                 <p className="text-[15px] leading-relaxed text-slate-500">{desc}</p>
@@ -552,7 +552,11 @@ export default function App() {
   const rolePaths = { dashboard: 'finance', admin: 'admin', finance: 'finance', sales: 'sales', marketing: 'marketing', operations: 'operations', ceo: 'ceo' }
   const seg = path.replace(/^\//, '').split('/')
   const matchedRole = rolePaths[seg[0]]
-  if (matchedRole) return <Dashboard initialRole={matchedRole} initialPage={seg[1] || 'dash'} />
+  if (matchedRole) {
+    const initialPage = seg[1] === 'settings' ? 'dash' : (seg[1] || 'dash')
+    if (seg[1] === 'settings') window.history.replaceState(null, '', `/${matchedRole}`)
+    return <Dashboard initialRole={matchedRole} initialPage={initialPage} />
+  }
 
   return (
     <>
