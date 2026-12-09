@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import cloudthatLogo from './cloudthat-logo.png'
+import cloudthatLogo from '../../../shared/assets/cloudthat-logo.png'
 
 function useReveal() {
   const ref = useRef(null)
@@ -30,7 +30,7 @@ function CtaFooter() {
   return (
     <>
       {/* CTA + Contact form section */}
-      <div ref={ref} className="border-y border-slate-200 py-20" style={{ background: '#f8f9fb' }}>
+      <div ref={ref} className="border-y border-slate-200 py-20" style={{ background: '#F5F7FA' }}>
         <div className="reveal mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
@@ -42,7 +42,7 @@ function CtaFooter() {
             <div className="mt-8 flex flex-wrap gap-6 text-sm text-slate-500">
               {['No credit card required', '14-day free trial', 'Cancel anytime'].map((t) => (
                 <span key={t} className="flex items-center gap-2">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F5F97" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg>
                   {t}
                 </span>
               ))}
@@ -57,28 +57,28 @@ function CtaFooter() {
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-600">First Name</label>
                   <input type="text" required placeholder="John"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/15" />
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#0F87D7] focus:ring-2 focus:ring-blue-400/15" />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-600">Last Name</label>
                   <input type="text" required placeholder="Doe"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/15" />
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#0F87D7] focus:ring-2 focus:ring-blue-400/15" />
                 </div>
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Work Email</label>
                 <input type="email" required placeholder="you@company.com"
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/15" />
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#0F87D7] focus:ring-2 focus:ring-blue-400/15" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Company</label>
                 <input type="text" placeholder="Company name"
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/15" />
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#0F87D7] focus:ring-2 focus:ring-blue-400/15" />
               </div>
               <div>
                 <label className="mb-1 block text-xs font-semibold text-slate-600">Role</label>
                 <select defaultValue=""
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/15">
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition focus:border-[#0F87D7] focus:ring-2 focus:ring-blue-400/15">
                   <option value="" disabled>Select your role</option>
                   <option>CEO / Executive</option>
                   <option>Finance Manager</option>
@@ -89,7 +89,7 @@ function CtaFooter() {
                 </select>
               </div>
               <button type="submit"
-                className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 font-bold text-white shadow-md shadow-orange-500/15 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-orange-500/25">
+                className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#1F5F97] to-[#0F87D7] font-bold text-white shadow-md shadow-blue-900/15 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-900/25">
                 Start Free Trial
               </button>
             </form>
@@ -98,7 +98,7 @@ function CtaFooter() {
       </div>
 
       {/* Main footer — CloudThat style */}
-      <footer style={{ background: '#1a1a1a' }}>
+      <footer style={{ background: '#0F172A' }}>
         {/* Top section */}
         <div className="mx-auto max-w-6xl px-6 pb-10 pt-14">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
@@ -119,7 +119,7 @@ function CtaFooter() {
                   { label: 'GitHub', d: 'M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z' },
                 ].map((s) => (
                   <a key={s.label} href="#" aria-label={s.label}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-neutral-700 text-neutral-500 transition hover:border-orange-500 hover:text-orange-400">
+                    className="grid h-8 w-8 place-items-center rounded-full border border-neutral-700 text-neutral-500 transition hover:border-[#0F87D7] hover:text-[#0F87D7]">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d={s.d} /></svg>
                   </a>
                 ))}
@@ -131,7 +131,7 @@ function CtaFooter() {
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-neutral-300">Quick Links</h4>
               <ul className="space-y-2.5 text-[13px]">
                 {['Cloud Computing Courses', 'Corporate Training', 'Cloud Consulting', 'Job Assistance Program', 'Training Calendar'].map((l) => (
-                  <li key={l}><a href="#" className="text-neutral-500 transition hover:text-orange-400">{l}</a></li>
+                  <li key={l}><a href="#" className="text-neutral-500 transition hover:text-[#0F87D7]">{l}</a></li>
                 ))}
               </ul>
             </div>
@@ -141,7 +141,7 @@ function CtaFooter() {
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-neutral-300">Categories</h4>
               <ul className="space-y-2.5 text-[13px]">
                 {['AI & ML Courses', 'AWS Certifications and Training', 'Microsoft Azure Certifications', 'DevOps Certifications', 'GCP Certifications and Training'].map((l) => (
-                  <li key={l}><a href="#" className="text-neutral-500 transition hover:text-orange-400">{l}</a></li>
+                  <li key={l}><a href="#" className="text-neutral-500 transition hover:text-[#0F87D7]">{l}</a></li>
                 ))}
               </ul>
             </div>
@@ -151,7 +151,7 @@ function CtaFooter() {
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-neutral-300">Resources</h4>
               <ul className="space-y-2.5 text-[13px]">
                 {['Blogs', 'News and Events', 'Case Study', 'Whitepapers', 'Power BI Certification'].map((l) => (
-                  <li key={l}><a href="#" className="text-neutral-500 transition hover:text-orange-400">{l}</a></li>
+                  <li key={l}><a href="#" className="text-neutral-500 transition hover:text-[#0F87D7]">{l}</a></li>
                 ))}
               </ul>
             </div>
@@ -161,15 +161,15 @@ function CtaFooter() {
               <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-neutral-300">Contact</h4>
               <div className="space-y-3 text-[13px] text-neutral-500">
                 <p className="flex gap-2">
-                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#0F87D7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
                   #32, 4th B Cross, Sri Block Koramangala Industrial Area, Bangalore, Karnataka 560095
                 </p>
                 <p className="flex gap-2">
-                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.35a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.75.32 1.54.55 2.35.68A2 2 0 0122 16.92z" /></svg>
+                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#0F87D7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.35a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.75.32 1.54.55 2.35.68A2 2 0 0122 16.92z" /></svg>
                   +91 80 4071 7100
                 </p>
                 <p className="flex gap-2">
-                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><path d="M22 6l-10 7L2 6" /></svg>
+                  <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#0F87D7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><path d="M22 6l-10 7L2 6" /></svg>
                   sales@cloudthat.com
                 </p>
               </div>
@@ -203,7 +203,7 @@ function CtaFooter() {
             <span>COPYRIGHT 2026 CLOUDTHAT TECHNOLOGIES PRIVATE LIMITED · ALL RIGHTS RESERVED</span>
             <div className="flex flex-wrap gap-4">
               {['Privacy Policy', 'Terms of Use', 'Disclaimer', 'Cancellation and Refund'].map((l) => (
-                <a key={l} href="#" className="transition hover:text-orange-400">{l}</a>
+                <a key={l} href="#" className="transition hover:text-[#0F87D7]">{l}</a>
               ))}
             </div>
           </div>
