@@ -118,35 +118,35 @@ const DEPT_SLIDES = [
   {
     dept: 'Finance', icon: BarChart3, color: '#1F5F97',
     kpis: [{ l: 'Revenue', v: '₹24.8 Cr', d: '+8.2%' }, { l: 'Profit Margin', v: '18.4%', d: '-1.2%' }, { l: 'Budget Var.', v: '3.2%', d: '-0.8%' }],
-    chart: [14,16,17,18,19,20,21,22,23,24,25],
+    chart: [14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
     audio: 'Q4 Financial Brief',
     insight: { n: '24 Insights', s: 'Revenue up 12%' },
   },
   {
     dept: 'Sales', icon: TrendingUp, color: '#2B78C2',
     kpis: [{ l: 'Sales Revenue', v: '₹18.2 Cr', d: '+12.6%' }, { l: 'Growth', v: '14.2%', d: '+3.4%' }, { l: 'Win Rate', v: '68%', d: '+5.1%' }],
-    chart: [9,10,12,13,14,14,15,16,17,17,18],
+    chart: [9, 10, 12, 13, 14, 14, 15, 16, 17, 17, 18],
     audio: 'Sales Pipeline Brief',
     insight: { n: '18 Insights', s: 'South leads growth' },
   },
   {
     dept: 'Marketing', icon: Globe, color: '#4457C8',
     kpis: [{ l: 'Campaign ROI', v: '340%', d: '+28.5%' }, { l: 'CAC', v: '₹1,240', d: '-12.3%' }, { l: 'Leads', v: '1,842', d: '+18.6%' }],
-    chart: [180,210,240,260,280,290,310,320,330,335,340],
+    chart: [180, 210, 240, 260, 280, 290, 310, 320, 330, 335, 340],
     audio: 'Marketing Digest',
     insight: { n: '20 Insights', s: 'Digital up 45%' },
   },
   {
     dept: 'Operations', icon: AlertTriangle, color: '#00A7A0',
     kpis: [{ l: 'Efficiency', v: '91.3%', d: '+2.7%' }, { l: 'On-Time', v: '94%', d: '+3 pts' }, { l: 'Quality', v: '99.2%', d: '+0.4%' }],
-    chart: [78,80,82,84,86,87,88,89,90,91,91],
+    chart: [78, 80, 82, 84, 86, 87, 88, 89, 90, 91, 91],
     audio: 'Ops Review Brief',
     insight: { n: '15 Insights', s: 'Defect rate 0.8%' },
   },
   {
     dept: 'CEO Overview', icon: Sparkles, color: '#0F87D7',
     kpis: [{ l: 'Total Revenue', v: '₹52.4 Cr', d: '+10.8%' }, { l: 'Profit', v: '₹9.6 Cr', d: '+6.4%' }, { l: 'Risk', v: 'Low', d: '2.4/10' }],
-    chart: [32,36,38,40,42,44,46,48,50,51,52],
+    chart: [32, 36, 38, 40, 42, 44, 46, 48, 50, 51, 52],
     audio: 'Executive Summary',
     insight: { n: '86 Insights', s: 'All depts positive' },
   },
@@ -297,7 +297,7 @@ function Hero() {
       <div className="relative z-10 grid w-full items-center gap-12 px-6 py-24 lg:py-20 lg:px-16 xl:px-24 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
           <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/50 bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#1F5F97]">
-            <Sparkles size={14} /> AI-Powered Business Intelligence
+             AI Powered Business Intelligence
           </div>
           <h1 className="animate-rise text-4xl font-extrabold leading-[1.06] tracking-tight text-slate-900 md:text-5xl lg:text-[3.6rem]">
             Transform Business{' '}
@@ -379,19 +379,17 @@ function HowItWorks() {
             <li key={title} className="reveal relative"
               onMouseEnter={() => { setHold(true); setA(i) }}
               onMouseLeave={() => setHold(false)}>
-              <div className={`relative z-10 grid h-[72px] w-[72px] place-items-center rounded-full border-4 border-white transition duration-300 ${
-                i === a
+              <div className={`relative z-10 grid h-[72px] w-[72px] place-items-center rounded-full border-4 border-white transition duration-300 ${i === a
                   ? 'scale-110 bg-gradient-to-br from-[#00A7A0] to-[#0F87D7] text-white shadow-lg shadow-teal-500/30'
                   : 'bg-gradient-to-br from-[#E5F5F4] to-[#EAF3FA] text-[#00A7A0]'
-              }`}>
+                }`}>
                 <span aria-hidden className="pointer-events-none absolute -inset-[9px] animate-spin rounded-full border-2 border-dashed border-teal-400/30 [animation-duration:14s]" />
                 <Icon size={34} />
               </div>
 
               {i < steps.length - 1 && (
                 <>
-                  <span aria-hidden className={`absolute left-[72px] right-[-8px] top-9 hidden border-t-2 border-dashed lg:block ${
-                    i < a ? 'border-teal-500' : 'border-slate-200'}`} />
+                  <span aria-hidden className={`absolute left-[72px] right-[-8px] top-9 hidden border-t-2 border-dashed lg:block ${i < a ? 'border-teal-500' : 'border-slate-200'}`} />
                   <span aria-hidden className="dot-travel hidden lg:block" style={{ '--td': `${i * 0.9}s` }} />
                 </>
               )}
@@ -399,8 +397,7 @@ function HowItWorks() {
               <span className="mb-2 mt-5 inline-block rounded-full bg-gradient-to-r from-[#00A7A0] to-[#0F87D7] px-3 py-0.5 text-sm font-bold text-white">
                 Step {i + 1}
               </span>
-              <h3 className={`text-lg font-semibold transition-colors ${
-                i === a ? 'text-teal-600' : 'text-slate-900'}`}>
+              <h3 className={`text-lg font-semibold transition-colors ${i === a ? 'text-teal-600' : 'text-slate-900'}`}>
                 {title}
               </h3>
             </li>
