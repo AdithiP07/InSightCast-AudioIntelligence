@@ -280,7 +280,7 @@ function HeroVisual() {
 
 function Hero() {
   return (
-    <section id="top" className="relative min-h-screen overflow-hidden flex items-center"
+    <section id="top" className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #DCE8F1, #F0F6FA)' }}>
       {/* Blue glow accents */}
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-[65vh] w-[65vh] rounded-full"
@@ -294,12 +294,13 @@ function Hero() {
       <div aria-hidden className="absolute inset-0 opacity-[0.04]"
         style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
 
-      <div className="relative z-10 grid w-full items-center gap-12 px-6 py-24 lg:py-20 lg:px-16 xl:px-24 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/50 bg-blue-50 px-4 py-1.5 text-sm font-medium text-[#1F5F97]">
-             AI Powered Business Intelligence
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-12 lg:py-12 xl:gap-16">
+        <div className="mx-auto w-full max-w-2xl lg:mx-0">
+          <div className="animate-rise mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/60 bg-white/75 px-4 py-2 text-sm font-semibold tracking-wide text-[#1F5F97] shadow-sm shadow-blue-900/5">
+            <Sparkles size={15} aria-hidden="true" />
+            AI Powered Business Intelligence
           </div>
-          <h1 className="animate-rise text-4xl font-extrabold leading-[1.06] tracking-tight text-slate-900 md:text-5xl lg:text-[3.6rem]">
+          <h1 className="animate-rise max-w-[20ch] text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] text-slate-900 sm:text-5xl lg:text-[3.5rem] xl:text-[3.9rem]">
             Transform Business{' '}
             <br className="hidden md:block" />
             Reports into{' '}
@@ -307,22 +308,22 @@ function Hero() {
               Actionable Insights
             </span>
           </h1>
-          <p className="mt-7 max-w-lg animate-rise text-[17px] leading-relaxed text-slate-500 [animation-delay:.2s]">
+          <p className="mt-6 max-w-xl animate-rise text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 [animation-delay:.2s]">
             Upload reports to instantly generate KPIs, business insights, multilingual audio summaries, and AI-powered answers.
           </p>
-          <div className="mt-12 flex animate-rise flex-wrap gap-4 [animation-delay:.3s]">
+          <div className="mt-8 flex animate-rise flex-wrap items-center gap-3 sm:gap-4 [animation-delay:.3s]">
             <a href="/signup"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1F5F97] to-[#0F87D7] px-8 py-3 font-bold text-white shadow-lg shadow-blue-900/20 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-900/30">
+              className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1F5F97] to-[#0F87D7] px-7 py-3 font-bold text-white shadow-lg shadow-blue-900/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-900/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F87D7] focus-visible:ring-offset-2">
               Get Started <ArrowRight size={18} />
             </a>
             <a href="/login"
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-3 font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-blue-300">
+              className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-slate-300/80 bg-white/85 px-7 py-3 font-semibold text-[#1F5F97] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F87D7] focus-visible:ring-offset-2">
               Sign In
             </a>
           </div>
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden w-full px-2 lg:block xl:px-4">
           <HeroVisual />
         </div>
       </div>
@@ -356,8 +357,14 @@ function HowItWorks() {
   return (
     <section id="how" ref={ref} className="bg-white py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Head title="How it works"
-          sub="Five simple steps take a raw document to AI-powered insights and audio summaries." />
+        <div className="reveal mb-7 max-w-3xl">
+          <h2 className="mb-2 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+            How it works
+          </h2>
+          <p className="text-base leading-relaxed text-slate-500 lg:whitespace-nowrap">
+            Five simple steps take a raw document to AI-powered insights and audio summaries.
+          </p>
+        </div>
 
         <div className="reveal mb-14 flex max-w-3xl flex-wrap items-center gap-4 rounded-full border border-slate-200 bg-slate-50 px-6 py-3 shadow-sm" role="status">
           <span className="relative flex h-2.5 w-2.5">
@@ -424,14 +431,20 @@ const featureItems = [
 function Features() {
   const ref = useReveal()
   return (
-    <section id="features" ref={ref} className="py-24" style={{ background: '#F5F7FA' }}>
+    <section id="features" ref={ref} className="py-12 lg:py-14" style={{ background: '#F5F7FA' }}>
       <div className="mx-auto max-w-6xl px-6">
-        <Head title="Everything you need to hear what matters"
-          sub="From raw spreadsheets to AI-powered insights, audio summaries, and interactive conversations with your data." />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reveal mb-7 max-w-3xl">
+          <h2 className="mb-2 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+            Everything you need to hear what matters
+          </h2>
+          <p className="text-base leading-relaxed text-slate-500 lg:whitespace-nowrap">
+            From raw spreadsheets to AI-powered insights, audio summaries, and interactive conversations with your data.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {featureItems.map(([Icon, title, desc, colorClasses], idx) => (
             <article key={title}
-              className="feat-card reveal group relative rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(31,95,151,0.1)]"
+              className="feat-card reveal group relative rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(31,95,151,0.1)]"
               style={{ transitionDelay: `${idx * 60}ms` }}>
               {/* Gradient border glow on hover */}
               <div className="feat-glow pointer-events-none absolute -inset-[1px] rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -439,13 +452,11 @@ function Features() {
                 <div className="h-full w-full rounded-2xl bg-white" />
               </div>
               <div className="relative">
-                <IconTile color={colorClasses}><Icon size={24} /></IconTile>
-                <h3 className="mb-2 mt-4 text-[17px] font-semibold text-slate-900 transition-colors duration-300 group-hover:text-[#1F5F97]">{title}</h3>
-                <p className="text-[14px] leading-relaxed text-slate-500">{desc}</p>
-                {/* Animated arrow that appears on hover */}
-                <div className="mt-4 flex items-center gap-1 text-[13px] font-semibold text-[#1F5F97] opacity-0 translate-x-[-8px] transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
-                  Learn more <ArrowRight size={14} />
+                <div className="flex min-w-0 items-center gap-3">
+                  <IconTile color={colorClasses}><Icon size={20} /></IconTile>
+                  <h3 className="min-w-0 whitespace-nowrap text-[14px] font-semibold leading-tight text-slate-900 transition-colors duration-300 group-hover:text-[#1F5F97]">{title}</h3>
                 </div>
+                <p className="mt-4 text-[13px] leading-relaxed text-slate-500">{desc}</p>
               </div>
             </article>
           ))}

@@ -306,6 +306,14 @@
   color: #404A57;
 }
 
+.ic-card--verification .ic-sub {
+  max-width: 32em;
+  margin: .2em auto 1.4em;
+  font-size: 1.5em;
+  line-height: 1.45;
+  text-align: center;
+}
+
 /* ── Form fields ── */
 .ic-field { margin-bottom: 1.7em; }
 .ic-field label {

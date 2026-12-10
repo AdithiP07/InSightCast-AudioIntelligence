@@ -242,7 +242,6 @@ export default function SignupPage() {
 <form onSubmit={submitEmail} noValidate>
 <Card
             title="Create your account"
-            sub="Enter your email to continue."
 >
 <Field
               id="email"
@@ -268,8 +267,9 @@ export default function SignupPage() {
       {step === 2 && (
 <form onSubmit={submitTempPassword} noValidate>
 <Card
-            title="Enter temporary password"
-            sub={`Enter the password sent to ${f.email}.`}
+            title="Check your inbox"
+            sub="Enter the temporary password sent to your inbox."
+            className="ic-card--verification"
 >
 <Field
               id="tempPw"
