@@ -1,16 +1,31 @@
-# React + Vite
+# InsightCast AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+InsightCast AI is a business intelligence frontend for turning business reports into clear metrics and summaries. It provides a marketing site and a role-based analytics dashboard for exploring reports, KPIs, comparisons, audio summaries, and AI chat.
 
-Currently, two official plugins are available:
+## Frontend flow
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Explore the landing page:** Learn about the product, its workflow, and its features.
+2. **Create an account or log in:** Signup supports Cognito's temporary-password setup when Cognito is configured. Login currently validates the form locally.
+3. **Open the dashboard:** Select a role-based workspace and review dashboard metrics and sample reports.
+4. **Explore report tools:** Use the upload, reports, comparison, audio, chat, profile, and administration screens. These screens currently use frontend state and sample data.
 
-## React Compiler
+## Main features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Role-based dashboards for executives, finance, sales, marketing, operations, and ceo
+- Report upload interface, report listing, KPI views, and report comparison
+- Audio summary and ai chat interfaces
+- Organization insights
+- landing page and authentication forms
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Vite prints the local development URL in the terminal. To build the frontend, run `npm run build`.
+
+## Integration status
+
+The frontend currently uses sample data for dashboard and report workflows. API Gateway and Lambda are not connected yet. Cognito signup reads `VITE_COGNITO_REGION` and `VITE_COGNITO_CLIENT_ID` from a local `.env.local` file; use a public app client without a client secret.
