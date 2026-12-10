@@ -11,11 +11,11 @@ InsightCast AI is a business intelligence frontend for turning business reports 
 
 ## Main features
 
-- Role-based dashboards for executives, finance, sales, marketing, operations, and administrators
+- Role-based dashboards for executives, finance, sales, marketing, operations, and ceo
 - Report upload interface, report listing, KPI views, and report comparison
-- Audio summary and report chat interfaces
-- Organization insights, profile settings, and administration screens
-- Responsive landing page and authentication forms
+- Audio summary and ai chat interfaces
+- Organization insights
+- landing page and authentication forms
 
 ## Run locally
 
